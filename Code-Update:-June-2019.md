@@ -257,4 +257,6 @@ the mini-dash.
  - 69aaebeb50 [fix] Fixes to improve accessibility
  - f98fa5e424 [maint] Updating copyright in template assets
 
+---
+    
     core/templates/kimera/less/_comments.less                                                  |  12 +
