@@ -1,13 +1,11 @@
-# Hub Management
+# Menus
 
-## Menus
-
-### Default Menu
+## Default Menu
 
 * Default Menu should have direct assignment of Menu Item Type to action
 * Default Menu structure should match desired breadcrumbs (i.e. _breadcrumbs use the Default Menu structure!!_)
 
-### Main Menu
+## Main Menu
 
 * Main Menu structure is how menu is displayed
 * The [subnav plugin](Plugins#subnav) maps Hub components and URLs to the menu items.
