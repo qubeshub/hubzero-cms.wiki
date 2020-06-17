@@ -1,0 +1,86 @@
+Messaging, either `internal` or external (`email`), is handled within the main plugin [`plugins\xmessage\handler`](https://github.com/qubeshub/hubzero-cms/tree/master/core/plugins/xmessage/handler), which calls (based on passed parameters) the plugins [`plugins\xmessage\internal`](https://github.com/qubeshub/hubzero-cms/tree/master/core/plugins/xmessage/internal) via `plgXMessageInternal::onMessage` and [`plugins\xmessage\email`](https://github.com/qubeshub/hubzero-cms/tree/master/core/plugins/xmessage/email) via `plgXMessageEmail::onMessage`.
+
+# How it functions
+
+A new user will, by default, receive Hub messages via email.  If they visit their user message settings (e.g. https://192.168.33.10/community/members/1000/messages/settings), unfortunately it will show ALL settings for message types as being unchecked, even though the Hub is acting as if all of the `email` settings are checked (default behavior).  Once a user makes a change to ANY message type, it writes to a database (see below) and now all unchecked boxes are respected.  In other words, they will STOP receiving emails for message types that they did not explicitly set!  To see this in action, please see the method [`plgXMessageHandler::onSendMessage`](https://github.com/qubeshub/hubzero-cms/blob/3f3de039a93468ebfdb7959a330a1cb8766c25b5/core/plugins/xmessage/handler/handler.php#L89).
+
+# Sending a message
+
+As mentioned above, the main method called to send a message is [`plgXMessageHandler::onSendMessage`](https://github.com/qubeshub/hubzero-cms/blob/3f3de039a93468ebfdb7959a330a1cb8766c25b5/core/plugins/xmessage/handler/handler.php#L89):
+
+```php
+/**
+ * Send a message to one or more users
+ *
+ * @param   string   $type               Message type (maps to #__xmessage_component table)
+ * @param   string   $subject            Message subject
+ * @param   string   $message            Message to send
+ * @param   array    $from               Message 'from' data (e.g., name, address)
+ * @param   array    $to                 List of user IDs
+ * @param   string   $component          Component name
+ * @param   integer  $element            ID of object that needs an action item
+ * @param   string   $description        Action item description
+ * @param   integer  $group_id           Parameter description (if any) ...
+ * @param   boolean  $bypassGroupsCheck  Can bypass checks or not?
+ * @param   integer  $anonymous          Anonymous value in message
+ * @return  mixed    True if no errors else error message
+ */
+public function onSendMessage($type, $subject, $message, $from=array(), $to=array(), $component='', $element=null, $description='', $group_id=0, $bypassGroupsCheck=false, $anonymous=0)
+```
+
+Notes:
+ * Each row of the `#__xmessage_component` table corresponds to a message setting on the Hub (https://192.168.33.10/community/members/1000/messages/settings) and has the columns 
+
+   `(id, component, action, title)`
+   
+   Here's an example entry:
+
+   | **id** | **component** | **action** | **title** |
+   | ---- | ----------- | -------- | ------- |
+   | 39	   | com_publications | publications_new_comment | Someone adds a comment to one of my contributions or replies to my comment. |
+
+# Message table
+
+The table that stores all messages is `#__xmessage` with the columns
+
+  `(id, created, created_by, message, subject, component, type, group_id, anonymous)`
+
+Here's an example entry:
+
+  | **id** | **created** | **created_by** | **message** | **subject** | **component** | **type** | **group_id** | **anonymous** |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | 316	| 2020-06-16 15:48:09 |	1000 |	CMS Manager (admin) wrote (in xkcd: UPDATED!!):abcde<br><br>https://192.168.33.10/publications/91/comments/2#c133 |	Comments: xkcd: UPDATED!!	| com_publications |	publications_new_comment	| 0 |	0 |
+
+Of particular importance is to note that the `type` variable in the `#__xmessage` table corresponds to the `action` variable in the `#__xmessage_component` table.
+
+# Save user message settings
+
+As mentioned in [Sending a message](#sending-a-message), the `#__xmessage_component` table contains the possible settings for messages.  The settings allow for users to specify if they would like to receive messages/notifications to their email, Hub inbox, or both.  Where are these user settings stored?  In the `#__xmessage_notify` table, which has the following columns:
+
+ `(id, uid, method, type, priority)`
+
+ Here's an example row:
+
+ | **id** | **uid** | **method** | **type** | **priority** |
+ | --- | --- | --- | --- | --- |
+ | 34 |	1007 |	internal |	publications_new_comment |	1 |
+
+ The `type` variable corresponds to the `action` variable in the `#__xmessage_component` table.  The `method` variable can be either `internal` (corresponding to Hub inbox) or `email`.  If both are checked for a `type`, two separate rows are used.
+
+ # Recipient list
+
+ The table `#__xmessage_recipient` tracks who has been sent a message, with the variables
+
+  `(id, mid, uid, created, expires, actionid, state)`
+
+Here's an example entry:
+
+| **id** | **mid** | **uid** | **created** | **expires** | **actionid** | **state** |
+| --- | --- | --- | --- | --- | --- | --- |
+| 373 |	316 | 	1007 | 	2020-06-16 15:48:10 | 	2020-12-01 15:48:10 |	0 |	0 |
+
+Not sure yet how the `expired` information is used, but the message duration [appears to be hard coded to 168 days](https://github.com/qubeshub/hubzero-cms/blob/3f3de039a93468ebfdb7959a330a1cb8766c25b5/core/plugins/xmessage/handler/handler.php#L203).  The column `mid` corresponds to the message id in the table `#__xmessage`, and `uid` is the user id.  The columns `state` and `actionid` don't appear to be used.
+
+# Read/Unread messages
+
+The Hub can track when a user reads a message from their Hub inbox.  This information is stored in the table `#__xmessage_seen`.
