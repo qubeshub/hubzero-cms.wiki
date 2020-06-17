@@ -2,8 +2,10 @@ Messaging, either `internal` or external (`email`), is handled within the main p
 
 # How it functions
 
-A new user will, by default, receive Hub messages via email.  If they visit their user message settings (e.g. https://192.168.33.10/community/members/1000/messages/settings), unfortunately it will show ALL settings for message types as being unchecked, even though the Hub is acting as if all of the `email` settings are checked (default behavior).  Once a user makes a change to ANY message type, it writes to a database (see below) and now all unchecked boxes are respected.  In other words, they will STOP receiving emails for message types that they did not explicitly set!  To see this in action, please see the method [`plgXMessageHandler::onSendMessage`](https://github.com/qubeshub/hubzero-cms/blob/3f3de039a93468ebfdb7959a330a1cb8766c25b5/core/plugins/xmessage/handler/handler.php#L89).
+A new user will, by default, receive Hub messages via email AND their inbox.  If they visit their user message settings (e.g. https://192.168.33.10/community/members/1000/messages/settings), unfortunately it will show ALL settings for message types as being unchecked, even though the Hub is acting as if all of the `email` settings are checked (default behavior).  Once a user makes a change to ANY message type, it writes to a database (see below) and now all unchecked boxes are respected.  In other words, they will STOP receiving emails for message types that they did not explicitly set!  To see this in action, please see the method [`plgXMessageHandler::onSendMessage`](https://github.com/qubeshub/hubzero-cms/blob/3f3de039a93468ebfdb7959a330a1cb8766c25b5/core/plugins/xmessage/handler/handler.php#L89).
 
+**Important**: All messages that are in the users Hub inbox are stored in the table `#__xmessage_recipient`.  If a message is sent via email, there is currently no way to track/store this action (that I know of).
+ 
 # Sending a message
 
 As mentioned above, the main method called to send a message is [`plgXMessageHandler::onSendMessage`](https://github.com/qubeshub/hubzero-cms/blob/3f3de039a93468ebfdb7959a330a1cb8766c25b5/core/plugins/xmessage/handler/handler.php#L89):
@@ -38,6 +40,13 @@ Notes:
    | **id** | **component** | **action** | **title** |
    | ---- | ----------- | -------- | ------- |
    | 39	   | com_publications | publications_new_comment | Someone adds a comment to one of my contributions or replies to my comment. |
+ * Method in action ([permalink](https://github.com/qubeshub/hubzero-cms/blob/3f3de039a93468ebfdb7959a330a1cb8766c25b5/app/plugins/publications/comments/comments.php#L588)):
+    ```php
+    if (!Event::trigger('xmessage.onSendMessage', array('publications_new_comment', $subject, $msg, $from, $users, $this->option)))
+	{
+		Notify::error(Lang::txt('PLG_PUBLICATIONS_COMMENTS_ERROR_EMAIL_MEMBERS_FAILED'));
+	}
+    ```
 
 # Message table
 
