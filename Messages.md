@@ -1,4 +1,4 @@
-Messaging, either `internal` or external (`email`), is handled within the main plugin [`plugins\xmessage\handler`](https://github.com/qubeshub/hubzero-cms/tree/master/core/plugins/xmessage/handler), which calls (based on passed parameters) the plugins [`plugins\xmessage\internal`](https://github.com/qubeshub/hubzero-cms/tree/master/core/plugins/xmessage/internal) via `plgXMessageInternal::onMessage` and [`plugins\xmessage\email`](https://github.com/qubeshub/hubzero-cms/tree/master/core/plugins/xmessage/email) via `plgXMessageEmail::onMessage`.
+Messaging, either `internal` or external (`email`), is handled within the main plugin [`plugins\xmessage\handler`](https://github.com/qubeshub/hubzero-cms/tree/master/core/plugins/xmessage/handler), which calls (based on passed parameters) [`Hubzero\Message\Recipient::save()`](https://github.com/hubzero/framework/blob/master/src/Message/Recipient.php) to store in Hub inbox and/or the plugin [`plugins\xmessage\email`](https://github.com/qubeshub/hubzero-cms/tree/master/core/plugins/xmessage/email) via `plgXMessageEmail::onMessage`.
 
 # How it functions
 
