@@ -165,3 +165,5 @@ $.get(..., {}, function(response) {
     }
  });
  ```
+
+For more documentation on controlling HubZero CMS responses, see [their `Hubzero\Http\Response` documentation](https://help.hubzero.org/documentation/22/webdevs/basics/responses).
