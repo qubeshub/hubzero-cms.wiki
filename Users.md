@@ -67,3 +67,51 @@ $group->get('members')
 which will return an array of ids for all members in the group.
 
 DETAILS ABOUT OTHER GROUP INFORMATION COMING SOON!!!
+
+# Checking if a user is logged in
+
+From [HubZero User documentation](https://help.hubzero.org/documentation/22/webdevs/basics/user):
+
+```php
+// If true, they are logged OUT  
+// If false, they are logged IN  
+if (User::isGuest())  
+{  
+    return false;  
+}  
+```
+
+or 
+
+```php
+// Get the root object behind the facade  
+$user = User::getInstance();  
+  
+// ... Do some processing on the $user  
+  
+if ($user->isGuest())  
+{  
+    return false;  
+}  
+```
+
+# Access groups
+
+From [HubZero User documentation](https://help.hubzero.org/documentation/22/webdevs/basics/user):
+
+```php
+// Get the groups of the current logged-in user  
+$accessgroups = User::accessgroups();
+```
+
+This returns a `Hubzero\Database\Rows` object that can be iterated or counted.
+
+```php
+// Get the groups of the current logged-in user  
+$accessgroups = User::getInstance(1000)->accessgroups();  
+  
+foreach ($accessgroups as $accessgroup)  
+{  
+    // Do something  
+}
+```
