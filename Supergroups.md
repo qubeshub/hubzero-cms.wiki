@@ -66,3 +66,23 @@ There isn't a way to link this to the main menu through the backend. However, yo
 3. Fill in some random text for your content area
 4. From "Category" select "menu" (or create it if you haven't already)
 5. When you save it, it will create a menu item on your main navigatation and use your page override for the content
+
+# Database
+
+[HubZero documentation](https://help.hubzero.org/documentation/22/webdevs/supergroups/databases)
+
+To set up the CMS to automatically create a supergroup database, run the following SQL command:
+
+```sql
+GRANT CREATE, DROP ON `sg\_%`.* TO root@localhost;
+```
+
+This sets up a user privilege that allows for the database to be created when the group is switched to a supergroup. The relevant code is located [here](https://github.com/qubeshub/hubzero-cms/blob/0ad5061095d6d1090a12f1129a923fb913cf2e08/app/components/com_groups/admin/controllers/manage.php#L551). Here is a [MySQL GRANTS Tutorial](https://www.mysqltutorial.org/mysql-administration/mysql-show-grants/) if you need the background.
+
+If you already have a supergroup, you can manually create the database with the following command:
+
+```sql
+CREATE DATABASE IF NOT EXISTS `sg_<groupcn>`;
+```
+
+where `<groupcn>` is the short url name for the group.
