@@ -86,3 +86,33 @@ CREATE DATABASE IF NOT EXISTS `sg_<groupcn>`;
 ```
 
 where `<groupcn>` is the short url name for the group.
+
+# Components
+
+https://help.hubzero.org/documentation/22/webdevs/supergroups/components
+
+Path to supergroup component: `JPATH_GROUPCOMPONENT`
+
+## Namespacing
+
+Namespaces *must* follow the same convention as sitewide components, i.e. of the form
+
+```Components\<name>\Models```
+
+Ideally, namespaces would not conflict with existing sitewide components. As of right now, this is not possible. For example, `com_courses` can only exist sitewide or as a supergroup component.
+
+### Refactor
+
+Allow group cn pre-namespaces, e.g.
+
+```Coursesource\Components\<name>\Models```
+
+To work, we would need to override `plg_system_supergroup` which handles the router segments for supergroups. Example code (line 58 of `supergroup.php`):
+
+```
+$nsname = ucfirst($cn) . '\\Components\\' . ucfirst($active) . '\\Site\\Router';
+$name = '\\Components\\' . ucfirst($active) . '\\Site\\Router';
+$alt  = '\\Components\\' . ucfirst($active) . '\\Router';
+```
+
+Also would need to find where in code the sitewise component is called (if names conflict).

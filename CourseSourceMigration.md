@@ -1,0 +1,23 @@
+# Set up CourseSource on vagrant box
+
+- [ ] Make sure you are using the `coursesource` branch
+- [ ] Create a group with `cn` equal to `coursesource` - note the group id
+- [ ] Switch the group to a supergroup in the administrator interface
+  - [ ] While you are in the admin interface, go to `Users -> Groups`, click on `Options`, choose the `Super Groups` tab, and make sure `Super Group Components` is set to `Yes`
+- [ ] Create the supergroup database `sg_coursesource` and Electric Citizen `coursesource` database via the following steps:
+  - [ ] Go to the directory where the `Vagrantfile` is located and type `vagrant up` (if machine is down or not created) and then `vagrant ssh`.
+  - [ ] Run the command `mysql`
+  - [ ] At the `mysql` prompt, run ``GRANT CREATE, DROP ON `sg\_%`.* TO root@localhost;``
+  - [ ] At the `mysql` prompt, run ``CREATE DATABASE IF NOT EXISTS `sg_coursesource`;``
+  - [ ] At the `mysql` prompt, run ``CREATE DATABASE IF NOT EXISTS `coursesource`;``
+  - [ ] Type `exit` to leave `mysql`
+  - [ ] Put the file `coursesource_live_2021-01-20T05-00-00_UTC_database.sql` into the `public` directory
+  - [ ] At the ssh prompt, run `mysql -u root -p coursesource < coursesource_live_2021-01-20T05-00-00_UTC_database.sql`. It will ask you for a password - enter `root`.
+  - [ ] Type `exit` to leave ssh
+- [ ] Pull in supergroup GitLab code
+  - [ ] Change directory to `public/app/site/groups`
+  - [ ] Run the command `git clone https://gitlab.hubzero.org/<user>/coursesource.git <group id>`, where `<user>` is the gitlab user you are using, and `<group id>` is the coursesource group id
+- [ ] Run migration files for `coursesource` supergroup
+  - [ ] Go to the directory where the `Vagrantfile` is located and type `vagrant up` (if machine is down or not created) and then `vagrant ssh`.
+  - [ ] Type `cd /var/www/public`
+  - [ ] Type `php muse migration -r=app/site/groups/1003 -d=up -f`

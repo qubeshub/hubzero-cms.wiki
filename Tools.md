@@ -1,3 +1,13 @@
+# Admin
+
+Many admin commands need to happen as the `apps` user. To change to the `apps` user, from within the `Workspace` tool, run the command
+
+```
+sudo su - apps
+```
+
+All tools are located in the `/apps` directory.
+
 # Code
 
 Each tool follows (generally) the directory structure:

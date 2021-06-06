@@ -66,7 +66,7 @@ $group->get('members')
 
 which will return an array of ids for all members in the group.
 
-DETAILS ABOUT OTHER GROUP INFORMATION COMING SOON!!!
+\Hubzero\User\Group::getInstance($this->get('owned_by_group'));
 
 # Checking if a user is logged in
 
