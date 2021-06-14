@@ -4,6 +4,7 @@
 - [ ] Create a group with `cn` equal to `coursesource` - note the group id
 - [ ] Switch the group to a supergroup in the administrator interface
   - [ ] While you are in the admin interface, go to `Users -> Groups`, click on `Options`, choose the `Super Groups` tab, and make sure `Super Group Components` is set to `Yes`
+  - [ ] Turn off the group courses plugin by going to `Extensions -> Plug-in Manager`, for `- Select Type -` choose `groups`, and disable `Groups - Courses`
 - [ ] Create the supergroup database `sg_coursesource` and Electric Citizen `coursesource` database via the following steps:
   - [ ] Go to the directory where the `Vagrantfile` is located and type `vagrant up` (if machine is down or not created) and then `vagrant ssh`.
   - [ ] Run the command `mysql`
