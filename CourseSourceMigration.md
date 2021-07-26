@@ -1,6 +1,71 @@
+# Set up CourseSource on dev/prod
+
+- [x] Pull in the following extensions (https://github.org/qubeshub/<extension>; :star: = new; :x: no updates)
+  - [x] Components
+    - [x] com_collections
+    - [x] com_tags (**Run two migration files**)
+    - [x] :x: com_fmns
+    - [x] com_groups
+    - [x] :x: com_partners
+    - [x] com_publications (**Run two migration files**)
+    - [x] com_support
+  - [x] Modules
+    - [x] :x: mod_mygroupsmini
+    - [x] :x: mod_myprojectsmini
+    - [x] :x: mod_partners
+    - [x] :x: mod_showcase
+    - [x] :star: mod_collect
+  - [ ] Plugins
+    - [x] :x: plg_content_qubesmacros
+    - [x] :x: plg_groups_projects
+    - [x] :x: plg_groups_usage
+    - [x] :star: plg_groups_publications
+    - [x] plg_projects_files
+    - [x] plg_projects_publications
+    - [x] plg_publications_comments
+    - [x] plg_publications_forks
+    - [x] :star: plg_publications_watch
+    - [x] :star: plg_publications_versions
+    - [x] :star: plg_publications_usage
+    - [x] :star: plg_publications_supportingdocs
+    - [x] :star: plg_publications_share
+    - [x] :star: plg_publications_groups
+    - [x] :star: plg_publications_feed
+    - [x] :star: plg_publications_collections
+    - [x] :star: plg_publications_citations
+    - [x] :x: plg_system_menurouter
+    - [x] plg_system_subnav
+  - [x] Templates
+    - [x] tpl_bmc
+  - [x] Libraries
+    - [x] :star: lib_hubzero
+- [x] Create a group with `cn` equal to `coursesource` - note the group id (*dev: 2385*)
+- [x] Switch the group to a supergroup in the administrator interface
+  - [x] While you are in the admin interface, go to `Users -> Groups`, click on `Options`, choose the `Super Groups` tab, and make sure `Super Group Components` is set to `Yes`
+  - [x] Turn off the group courses plugin by going to `Extensions -> Plug-in Manager`, for `- Select Type -` choose `groups`, and disable `Groups - Courses`
+- [x] Create the supergroup database `sg_coursesource` and Electric Citizen `coursesource` database via the following steps:
+  - [x] Go to the directory where the `Vagrantfile` is located and type `vagrant up` (if machine is down or not created) and then `vagrant ssh`.
+  - [x] Run the command `mysql`
+  - [x] At the `mysql` prompt, run ``GRANT CREATE, DROP ON `sg\_%`.* TO root@localhost;``
+  - [x] At the `mysql` prompt, run ``CREATE DATABASE IF NOT EXISTS `sg_coursesource`;``
+  - [x] At the `mysql` prompt, run ``CREATE DATABASE IF NOT EXISTS `coursesource`;``
+  - [x] Type `exit` to leave `mysql`
+  - [x] Put the file `coursesource_live_2021-01-20T05-00-00_UTC_database.sql` into the `public` directory
+  - [x] At the ssh prompt, run `mysql -u root -p coursesource < coursesource_live_2021-01-20T05-00-00_UTC_database.sql`. It will ask you for a password - enter `root`.
+  - [x] Type `exit` to leave ssh
+- [ ] Create a project in the CourseSource group entitled `coursesourceresources`
+  - [ ] Make the file and publication quota for the project 10GB each
+- [ ] Pull in supergroup GitLab code
+  - [ ] Change directory to `public/app/site/groups`
+  - [ ] Run the command `git clone https://gitlab.hubzero.org/<user>/coursesource.git <group id>`, where `<user>` is the gitlab user you are using, and `<group id>` is the coursesource group id
+- [ ] Run migration files for `coursesource` supergroup
+  - [ ] Go to the directory where the `Vagrantfile` is located and type `vagrant up` (if machine is down or not created) and then `vagrant ssh`.
+  - [ ] Type `cd /var/www/public`
+  - [ ] For updated `master` branch: Type `php muse migration -d=up -f`
+  - [ ] For `coursesource` supergroup: Type `php muse migration -r=app/site/groups/1003 -d=up -f`
+
 # Set up CourseSource on vagrant box
 
-- [ ] Make sure you are using the `coursesource` branch
 - [ ] Create a group with `cn` equal to `coursesource` - note the group id
 - [ ] Switch the group to a supergroup in the administrator interface
   - [ ] While you are in the admin interface, go to `Users -> Groups`, click on `Options`, choose the `Super Groups` tab, and make sure `Super Group Components` is set to `Yes`
@@ -15,10 +80,13 @@
   - [ ] Put the file `coursesource_live_2021-01-20T05-00-00_UTC_database.sql` into the `public` directory
   - [ ] At the ssh prompt, run `mysql -u root -p coursesource < coursesource_live_2021-01-20T05-00-00_UTC_database.sql`. It will ask you for a password - enter `root`.
   - [ ] Type `exit` to leave ssh
+- [ ] Create a project in the CourseSource group entitled `coursesourceresources`
+  - [ ] Make the file and publication quota for the project 10GB each
 - [ ] Pull in supergroup GitLab code
   - [ ] Change directory to `public/app/site/groups`
   - [ ] Run the command `git clone https://gitlab.hubzero.org/<user>/coursesource.git <group id>`, where `<user>` is the gitlab user you are using, and `<group id>` is the coursesource group id
 - [ ] Run migration files for `coursesource` supergroup
   - [ ] Go to the directory where the `Vagrantfile` is located and type `vagrant up` (if machine is down or not created) and then `vagrant ssh`.
   - [ ] Type `cd /var/www/public`
-  - [ ] Type `php muse migration -r=app/site/groups/1003 -d=up -f`
+  - [ ] For updated `master` branch: Type `php muse migration -d=up -f`
+  - [ ] For `coursesource` supergroup: Type `php muse migration -r=app/site/groups/1003 -d=up -f`
