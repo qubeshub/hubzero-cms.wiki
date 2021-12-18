@@ -19,3 +19,9 @@ com_projects,myitem
 ## Summary
 
 This plugin modifies the url so that components can be nested under pages.  For example, `groups` and `projects` are rerouted to `community/groups` and `community/projects`.  We previously had `publications` and `software` routed to `qubesresources/publications` and `qubesresources/software`, but we have subsequently changed this.  Right now the code removes the `qubesresources` from the url to ensure no broken links.  In the future, we need to update all DOIs to remove the `qubesresources` url stem.
+
+# Services/APIs
+
+## Google oAuth
+
+## reCAPTCHA

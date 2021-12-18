@@ -95,6 +95,16 @@ if ($user->isGuest())
 }  
 ```
 
+## Logging a user in (and returning to previous page)
+
+```php
+// return url (if any)
+$return = '/' . trim(str_replace(Request::base(),'', Request::current()), '/');
+
+// Login link with return URL
+echo Route::url('index.php?option=com_users&view=login&return=' . base64_encode($return));
+```
+
 # Access groups
 
 From [HubZero User documentation](https://help.hubzero.org/documentation/22/webdevs/basics/user):
