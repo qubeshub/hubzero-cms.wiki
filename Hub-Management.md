@@ -1,3 +1,7 @@
+# Clean Vagrant installs
+
+ - Create the `Community` Default Menu item and have it point to the `Community` article
+
 # Menus
 
 ## Default Menu
