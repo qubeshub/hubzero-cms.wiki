@@ -285,6 +285,10 @@ tags DEVEL
 
 This environment script makes sure that the correct folders exist in the user's home directory, in particular soft links to both the program as well as some example files.
 
+### Installing R Packages
+
+`./r-install-pkg.sh -a install_cran -R 3.2.5 ...`
+
 ### Shiny apps
 
 ### Java programs

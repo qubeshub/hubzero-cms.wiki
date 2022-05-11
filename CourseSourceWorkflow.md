@@ -1,9 +1,11 @@
+# Adding articles
  - Export article from eJournalPress to QUBES
  - Download zip file for article and unzip on local computer
  - PANDOC
    - Open `######-####DLesson-file001.docx` and
      - Remove field codes (dark grey highlight - press Command 6)
      - Make sure references are in list form
+     - Make sure the following sections have header settings: `Learning Goals`, `Learning Objectives`, `Active Learning`, `Inclusive Teaching`, `Assessment`, `References`, `Abstract`, `Introduction`
    - Open terminal and cd into the `doc` directory
    - In terminal, run the command
      ```
@@ -29,14 +31,14 @@
    ```
   - Possible issues with script:
     - Some references with dates, like `(2003)`, are being incorrectly linked to references.
-    - Tools and Strategies starts with "main-text" and not "introduction"
+    - "Tools and Strategies" and Reviews start with "main-text" and not "introduction"
 
 Convert from tiff to png with width of 800
    ```
    convert example.tiff -resize 800 example.png
    ```
 
-   sftp 
+FTP folder to QUBES:
    - `sftp mdlama@qubeshub.org`
      - `cd data/data/projects/ejournalpressftp/files`
      - `put -r ######-####DLesson`
@@ -48,6 +50,9 @@ After upload:
    - [[{"fid":"0","attributes":{"alt":"Figure 1","title":"Figure 1"},"fields":{"field_caption[und][0][value]":""}}]]
    - For caption:
      - https://www.urlencoder.org/
+     - Be careful with "<" and superscripts. Replace with HTML entities, i.e.
+       - `<` gets replaced with `&lt;`
+       - `X2` gets replaced with `X&sup2;`
 
 For tables
  - Use Advanced Symbols or equations
@@ -82,3 +87,20 @@ Script changes:
  - CSS changes: put some space after tables and figures
  - Figure out "Other" based on which tags it is grouped with (e.g. 022021-0007HLession: Reflective Writing, Interactive Lecture, Other)
  - From eJPress XML, if .tif, auto-convert to .png and edit XML
+
+Finally, copy folder to Google Drive
+
+# Adding Course
+
+ - Add course to `sg_coursesource.course` table
+ - Add course to Overview page (needs approval)
+ - Create tag in `example.jos_tags` for course in admin interface with
+   - `tag`: `sgcoursesourcecourse<sg_coursesource.course.id>`
+   - `raw_tag`: `sg_coursesource.course <sg_coursesource.course.id>`
+   - `admin`: 1
+ - Put `jos_tags.id` in `sg_coursesource.course.tag_id` for course.
+ - Icon
+   - Get icon from The Noun Project
+   - `convert noun-icon.png -trim -resize 64x64\> noun-icon-small.png`
+   - Put icon in `app/site/groups/<group id>/uploads/media/images/courses`
+   - Put filename of icon in `sg_coursesource.course.logo_img`

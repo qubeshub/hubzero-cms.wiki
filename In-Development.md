@@ -1,6 +1,7 @@
 # Project membership refactoring
 
 [Main issue thread](https://github.com/qubeshub/hubzero-cms/issues/299)
+
 [GitHub Project](https://github.com/orgs/qubeshub/projects/5)
 
 ## Main issues
