@@ -25,3 +25,25 @@ echo $editor->display('pageversion[content]', $this->escape($content), '100%', '
 ```
 
 Most of the work is in setting the `$config` variable, which is what `\Hubzero\View\Helper\Editor::display()` does.
+
+# Math equations
+
+## Installing necessary binaries
+
+```
+$ ssh su-mdlama@qubeshub.org
+$ sudo apt-get install dvipng
+$ sudo apt-get install texlive-full
+```
+
+How the code works:
+
+ 1. CKEditor plugin: 
+    1. `core/plugins/editors/ckeditor/assets/plugins/hubzeroequation/plugin.js`
+    2. `core/plugins/editors/ckeditor/assets/plugins/hubzeroequation/dialogs/equation.js`
+ 2. API task that is called to render math (i.e. convert from LaTeX to PNG):
+    1. `core/components/com_resources/api/controllers/entriesv1_1.php::renderlatexTask`
+
+For future: 
+ 1. Use `pandoc` with `--mathml` flag to convert from LaTeX to MathML.
+ 2. Just use MathJax.

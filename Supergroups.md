@@ -116,3 +116,29 @@ $alt  = '\\Components\\' . ucfirst($active) . '\\Router';
 ```
 
 Also would need to find where in code the sitewise component is called (if names conflict).
+
+## Routing and URLs
+
+### Example
+
+URL: `https://example.com/community/groups/coursesource/courses/genetics/edit`
+
+Query parameters (from `Request::query()`):
+ - Itemid: 165 
+ - option: com_groups
+ - view: groups
+ - layout: display
+ - controller: groups
+ - task: view
+ - cn: coursesource
+ - active: courses
+ - action: genetics
+
+ - Step 1: `app/components/com_groups/site/router.php::parse()`
+   - `active` gets set to `courses`, the supergroup component, and then `handleGroupComponents()` is called.
+   - `handleGroupComponents()` documentation states: *Special function that takes all extra query params and prefixes them. This is needeed when users use controller & task query string params which conflict with the groups component controller & task query string params. Prefixing them and setting the original key to what the GroupsParseRoute method generates. Then the supergroup system plugin rewrites them back after we made it through to the group component.*
+   - Thus, we can set `task` to `save` for the supergroup component, even though the group task is `view` (based on the router parsing the segments).
+ - Step 2: The task for the groups component is `view` (set in the router `parse` function), and thus `app/components/com_groups/site/controllers/groups.php::viewTask()` will be called
+   - The tab is set to `overview`, and if there is a supergroup component, `$overviewContent` gets set to the output of the `Helpers\View::superGroupComponents($this->view->group, $vars['active'])` function. Note that the second argument that gets sent is the `active` query parameter, which is the name of the supergroup component.
+   - The following function gets called to parse route segments from URL: `Event::trigger('onBeforeRenderSuperGroupComponent', array());`, which is located in `core/plugins/system/supergroup/supergroup.php`. In other words, the router for the supergroup component is called.
+ - Step 3: 
